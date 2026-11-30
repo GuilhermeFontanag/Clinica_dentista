@@ -1,6 +1,12 @@
 package com._dt.senai.entities;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Past;
+
+
 import java.time.LocalDate;
 
 @Entity
@@ -14,7 +20,9 @@ public class Consulta {
     private String nome;
     private String matricula;
     private String turno;
+    @Past
     private LocalDate data;
+    @NotEmpty
     private String procedimento;
     private String status;
     private String observação;

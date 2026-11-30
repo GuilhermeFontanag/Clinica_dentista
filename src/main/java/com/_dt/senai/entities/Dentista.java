@@ -1,6 +1,8 @@
 package com._dt.senai.entities;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotEmpty;
 
 @Entity
 public class Dentista {
@@ -10,11 +12,11 @@ public class Dentista {
     private Integer id;
 
     private String nome;
-
+    @NotEmpty (message = "insira seu cro corretamente")
     private String cro;
-
+    @NotEmpty(message = "insira sua inspecialidade")
     private String especialidade;
-
+    @NotBlank(message = "insira algum numero de telefone")
     private String telefone;
 
     private String ativo;
