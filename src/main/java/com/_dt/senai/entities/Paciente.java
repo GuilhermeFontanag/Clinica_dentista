@@ -1,6 +1,11 @@
 package com._dt.senai.entities;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Past;
+import org.hibernate.validator.constraints.br.CPF;
+
 import java.time.LocalDate;
 
 @Entity
@@ -9,15 +14,15 @@ public class Paciente {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Id
     private Integer id;
-
+    @NotBlank(message = "insira seu nome por favor")
     private String nome;
-
+    @CPF(message = "insira algum cpf valido")
     private String cpf;
-
+    @Email(message = "insira algum email valido")
     private String email;
-
+    @NotBlank(message = "insira algum numero de telefone")
     private String telefone;
-
+    @Past(message = "insira uma data valida")
     private LocalDate data_nascimento;
 
     private String convenio;
